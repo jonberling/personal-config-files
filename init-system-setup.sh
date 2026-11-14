@@ -73,6 +73,9 @@ gsettings set org.gnome.desktop.thumbnailers disable-all false
 gsettings set org.gnome.nautilus.preferences show-image-thumbnails 'always'
 nautilus -q
 
+# Enable select-to-copy / middle-click paste (disabled by default starting in Ubuntu 26.04)
+gsettings set org.gnome.desktop.interface gtk-enable-primary-paste true
+
 # check if ttf-mscorefonts-installer is installed, if not install it
 if ! dpkg -l | grep ttf-mscorefonts-installer >/dev/null; then
     echo -e "\nInstalling Microsoft fonts...\n"
