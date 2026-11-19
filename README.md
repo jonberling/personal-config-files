@@ -34,7 +34,7 @@ Sets the IPv4 DNS search domain on a NetworkManager connection so short hostname
 
 ## `download-software.md`
 
-Links to software not available via apt (Chrome, VS Code, Docker, Nvidia Docker, Gemini-CLI, Claude, Codex CLI, Slack). Displayed at the end of `init-system-setup.sh`.
+Links to software not available via apt (Chrome, VS Code, etc). Displayed at the end of `init-system-setup.sh`.
 
 ## License
 
