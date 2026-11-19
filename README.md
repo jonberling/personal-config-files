@@ -2,7 +2,11 @@
 
 This repository contains scripts and configuration files to help set up a new Linux system quickly and consistently. Each script is designed to automate the installation and configuration of common tools, shell environments, and network services.
 
+Only Ubuntu 24.04 and 26.04 (desktop and server) are supported.
+
 ## Scripts Overview
+
+Run `init-system-setup.sh` first. The other scripts depend on packages it installs.
 
 ### `init-system-setup.sh`
 
