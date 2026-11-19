@@ -22,14 +22,6 @@ https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install
 
 https://geminicli.com/
 
-## Claude
-
-https://claude.com/download
-
-## Codex CLI
-
-https://developers.openai.com/codex/cli
-
 ## Slack
 
 https://slack.com/downloads/instructions/linux?ddl=1&build=deb
