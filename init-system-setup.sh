@@ -26,10 +26,24 @@ sudo apt install -y \
     nvidia-cuda-toolkit \
     gedit \
     fd-find ripgrep \
+    unattended-upgrades \
 
 # Have apt's daily job pre-download upgradeable packages so upgrades are faster.
 # Uses its own file so it overrides 10periodic without editing a package-owned conffile.
 echo 'APT::Periodic::Download-Upgradeable-Packages "1";' | sudo tee /etc/apt/apt.conf.d/99download-upgradeable >/dev/null
+
+# Enable automatic daily updates. Third-party sources (PPAs, etc) still need to be upgraded manually.
+# Pre-accept the prompt so dpkg-reconfigure runs without asking.
+echo "unattended-upgrades unattended-upgrades/enable_auto_updates boolean true" | sudo debconf-set-selections
+sudo dpkg-reconfigure -f noninteractive unattended-upgrades
+
+# Include regular updates, not just security updates.
+# Uses its own file so it adds to 50unattended-upgrades without editing a package-owned conffile.
+sudo tee /etc/apt/apt.conf.d/52unattended-upgrades-local >/dev/null <<'EOF'
+Unattended-Upgrade::Allowed-Origins {
+	"${distro_id}:${distro_codename}-updates";
+};
+EOF
 
 # fastfetch isn't in the default Ubuntu repos, so add its PPA before checking for it
 sudo add-apt-repository -y ppa:zhangsongcui3371/fastfetch
