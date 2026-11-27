@@ -82,13 +82,26 @@ sudo cp mdcat-2.7.1-x86_64-unknown-linux-gnu/mdcat /usr/local/bin/mdcat
 popd > /dev/null
 rm -r "$tmp_dir"
 
-# Enable thumbnails on network shares
-gsettings set org.gnome.desktop.thumbnailers disable-all false
-gsettings set org.gnome.nautilus.preferences show-image-thumbnails 'always'
-nautilus -q
+if command -v gsettings >/dev/null; then
+    gnome_schemas=$(gsettings list-schemas)
 
-# Enable select-to-copy / middle-click paste (disabled by default starting in Ubuntu 26.04)
-gsettings set org.gnome.desktop.interface gtk-enable-primary-paste true
+    # Enable thumbnails on network shares when the corresponding schemas are installed.
+    if grep -Fxq 'org.gnome.desktop.thumbnailers' <<< "$gnome_schemas"; then
+        gsettings set org.gnome.desktop.thumbnailers disable-all false
+    fi
+    if grep -Fxq 'org.gnome.nautilus.preferences' <<< "$gnome_schemas"; then
+        gsettings set org.gnome.nautilus.preferences show-image-thumbnails 'always'
+        if [[ -z "${SSH_CONNECTION:-}" && ( -n "${WAYLAND_DISPLAY:-}" || -n "${DISPLAY:-}" ) ]] &&
+            command -v nautilus >/dev/null; then
+            nautilus -q || echo "Could not quit Nautilus. Continuing setup." >&2
+        fi
+    fi
+
+    # Enable select-to-copy / middle-click paste (disabled by default starting in Ubuntu 26.04).
+    if grep -Fxq 'org.gnome.desktop.interface' <<< "$gnome_schemas"; then
+        gsettings set org.gnome.desktop.interface gtk-enable-primary-paste true
+    fi
+fi
 
 # check if ttf-mscorefonts-installer is installed, if not install it
 if ! dpkg -l | grep ttf-mscorefonts-installer >/dev/null; then
