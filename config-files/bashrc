@@ -14,7 +14,7 @@ fi
 
 # Add an alias for bat if it is installed as batcat
 if ! command -v bat >/dev/null 2>&1 && command -v batcat >/dev/null 2>&1; then
-    alias bat='batcat'
+    alias bat='batcat -f'
 fi
 
 # Have bat print straight to the terminal instead of opening a pager
