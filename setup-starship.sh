@@ -46,18 +46,23 @@ has_schema() {
     gsettings list-schemas 2>/dev/null | grep -qx "$1"
 }
 
-if has_schema org.gnome.Ptyxis; then
-    echo "Configuring Ptyxis font..."
-    gsettings set org.gnome.Ptyxis use-system-font false
-    gsettings set org.gnome.Ptyxis font-name "$FONT 11"
-fi
+# Only switch fonts if the font is installed, otherwise the terminal falls back to a non-monospaced font
+if [[ -n "$(fc-list "$FONT" family)" ]]; then
+    if has_schema org.gnome.Ptyxis; then
+        echo "Configuring Ptyxis font..."
+        gsettings set org.gnome.Ptyxis use-system-font false
+        gsettings set org.gnome.Ptyxis font-name "$FONT 11"
+    fi
 
-if has_schema org.gnome.Terminal.ProfilesList; then
-    echo "Configuring GNOME Terminal font..."
-    PROFILE_ID=$(gsettings get org.gnome.Terminal.ProfilesList default | tr -d "'")
-    PROFILE_PATH="org.gnome.Terminal.Legacy.Profile:/org/gnome/terminal/legacy/profiles:/:$PROFILE_ID/"
-    gsettings set "$PROFILE_PATH" use-system-font false
-    gsettings set "$PROFILE_PATH" font "$FONT 12"
+    if has_schema org.gnome.Terminal.ProfilesList; then
+        echo "Configuring GNOME Terminal font..."
+        PROFILE_ID=$(gsettings get org.gnome.Terminal.ProfilesList default | tr -d "'")
+        PROFILE_PATH="org.gnome.Terminal.Legacy.Profile:/org/gnome/terminal/legacy/profiles:/:$PROFILE_ID/"
+        gsettings set "$PROFILE_PATH" use-system-font false
+        gsettings set "$PROFILE_PATH" font "$FONT 12"
+    fi
+else
+    echo "Warning: $FONT was not found, leaving the terminal font unchanged." >&2
 fi
 
 # Install starship
@@ -82,5 +87,7 @@ echo
 echo "Optionally copy config-files/starship.toml to ~/.config/starship.toml."
 echo "  cp config-files/starship.toml ~/.config/starship.toml"
 echo "  source ~/.bashrc"
+echo
+echo "If the terminal font looks wrong, close all terminal windows and reopen them, or log out and back in."
 echo
 echo "Starship installation complete."
