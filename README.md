@@ -2,7 +2,7 @@
 
 Scripts and configuration files for setting up a new Ubuntu system quickly and consistently.
 
-Only Ubuntu 24.04 and 26.04 (desktop and server) are supported.
+Only Ubuntu Desktop 24.04 and 26.04 are supported. `init-system-setup.sh` exits without changing anything if no desktop is installed.
 
 ## Getting Started
 
@@ -25,9 +25,10 @@ Only Ubuntu 24.04 and 26.04 (desktop and server) are supported.
 #### `init-system-setup.sh`
 
 - Upgrades existing packages and installs common command-line and development tools
+- Installs the CUDA toolkit if an Nvidia GPU is found
 - Enables automatic daily updates, including regular updates as well as security updates
 - Installs fastfetch, `uv`, Rust, `mdcat`, and the Microsoft fonts
-- Enables thumbnails on network shares and middle-click paste on GNOME desktops
+- Enables thumbnails on network shares and middle-click paste in GNOME
 - Creates the `docker` group if needed and adds the current user to it, so Docker works without `sudo` once installed
 
 ### Shell and Tools

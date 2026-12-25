@@ -1,8 +1,15 @@
 #!/usr/bin/env bash
-# Initial system setup script for Ubuntu/Debian systems
+# Initial system setup script for Ubuntu desktop systems
 
 export DEBIAN_FRONTEND=noninteractive
 set -e  # Exit immediately if a command exits with a non-zero status
+
+# Exit before changing anything if this isn't a desktop install
+if ! dpkg-query -W -f='${Status}' ubuntu-desktop-minimal 2>/dev/null | grep -q "ok installed"; then
+    echo "Error: no Ubuntu desktop was found (ubuntu-desktop-minimal is not installed)." >&2
+    echo "This script installs desktop software and is not meant for servers. Nothing was changed." >&2
+    exit 1
+fi
 
 # Update and upgrade existing packages
 sudo apt update -y
@@ -23,10 +30,17 @@ sudo apt install -y \
     snapd \
     bat \
     software-properties-common \
-    nvidia-cuda-toolkit \
     gedit \
     fd-find ripgrep \
     unattended-upgrades \
+
+# Install the CUDA toolkit if there is an Nvidia GPU (vendor 10de, display class 03).
+# Uses lspci since nvidia-smi only works once the driver is installed.
+if [[ -n "$(lspci -d 10de::03xx)" ]]; then
+    sudo apt install -y nvidia-cuda-toolkit
+else
+    echo "No Nvidia GPU found, skipping the CUDA toolkit."
+fi
 
 # Have apt's daily job pre-download upgradeable packages so upgrades are faster.
 # Uses its own file so it overrides 10periodic without editing a package-owned conffile.
