@@ -29,3 +29,15 @@ https://openlogi.org/
 ## Node.js
 
 https://nodejs.org/en/download
+
+## Discord
+
+https://discord.com/download
+
+## Steam
+
+https://store.steampowered.com/about/
+
+## Typora
+
+https://typora.io/#linux
