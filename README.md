@@ -10,7 +10,7 @@ Run `init-system-setup.sh` first. The other scripts depend on packages it instal
 
 ### `init-system-setup.sh`
 
-Automates the initial setup of a new Linux system by installing common packages, plus Rust, `uv`, and `mdcat`. It also displays links to download additional software (Chrome, VS Code, etc) not available via apt, see `download-software.md`.
+Automates the initial setup of a new Linux system by installing common packages, plus Rust, `uv`, and `mdcat`. Creates the `docker` group if needed and adds the current user to it, so Docker works without `sudo` once installed (log out and back in for it to take effect). It also displays links to download additional software (Chrome, VS Code, etc) not available via apt, see `download-software.md`.
 
 ### `setup-bash.sh`
 

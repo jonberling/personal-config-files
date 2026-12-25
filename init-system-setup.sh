@@ -114,6 +114,13 @@ if ! dpkg -l | grep ttf-mscorefonts-installer >/dev/null; then
     sudo apt install -y ttf-mscorefonts-installer
 fi
 
+# Set up the docker group ahead of installing Docker (see download-software.md), so docker works without sudo.
+# Docker's package uses the existing group. Takes effect at the next login.
+if ! getent group docker >/dev/null; then
+    sudo groupadd --system docker
+fi
+sudo usermod -aG docker "$USER"
+
 # Ensure key home directories exist
 mkdir -p $HOME/.local/bin
 mkdir -p $HOME/.config
