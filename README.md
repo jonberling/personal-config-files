@@ -1,41 +1,72 @@
 # Personal Config Files
 
-This repository contains scripts and configuration files to help set up a new Linux system quickly and consistently. Each script is designed to automate the installation and configuration of common tools, shell environments, and network services.
+Scripts and configuration files for setting up a new Ubuntu system quickly and consistently.
 
 Only Ubuntu 24.04 and 26.04 (desktop and server) are supported.
 
-## Scripts Overview
+## Getting Started
 
-Run `init-system-setup.sh` first. The other scripts depend on packages it installs.
+1. Clone this repository and run the scripts from inside it:
 
-### `init-system-setup.sh`
+   ```bash
+   git clone https://github.com/jonberling/personal-config-files.git
+   cd personal-config-files
+   ```
 
-Automates the initial setup of a new Linux system by installing common packages, plus Rust, `uv`, and `mdcat`. Creates the `docker` group if needed and adds the current user to it, so Docker works without `sudo` once installed (log out and back in for it to take effect). It also displays links to download additional software (Chrome, VS Code, etc) not available via apt, see `download-software.md`.
+2. Run `./init-system-setup.sh` first. The other scripts depend on packages it installs.
+3. Install any software you need from [`download-software.md`](download-software.md), which lists software not available via apt (Chrome, VS Code, Docker, etc). The init script displays it when it finishes.
+4. Run any of the other scripts below.
+5. Log out and back in so that the `docker` group and terminal font changes take effect.
 
-### `setup-bash.sh`
+## Scripts
 
-Copies `config-files/bashrc` to `~/.config/bash/bashrc` and adds a line to `~/.bashrc` that sources it, if that line isn't already there. Safe to re-run; re-run it after editing `config-files/bashrc` to install the changes.
+### Base Setup
 
-### `setup-starship.sh`
+#### `init-system-setup.sh`
 
-Installs nerd fonts (Hack, JetBrainsMono, FiraCode, Meslo), configures the default GNOME Terminal font to "Hack Nerd Font 12", and installs the [starship](https://starship.rs) prompt.
+- Upgrades existing packages and installs common command-line and development tools
+- Enables automatic daily updates, including regular updates as well as security updates
+- Installs fastfetch, `uv`, Rust, `mdcat`, and the Microsoft fonts
+- Enables thumbnails on network shares and middle-click paste on GNOME desktops
+- Creates the `docker` group if needed and adds the current user to it, so Docker works without `sudo` once installed
 
-### `setup-git.sh`
+### Shell and Tools
 
-Installs git if not already present, then configures git global defaults (user name, email, `init.defaultBranch`, `core.editor`, `pull.rebase`, `core.excludesfile`, `fetch.prune`). By default, fetching from any remote prunes its stale remote-tracking branches. Run interactively.
+#### `setup-bash.sh`
 
-### `setup-gaming.sh`
+Installs `config-files/bashrc` and sources it from `~/.bashrc`. Safe to re-run; re-run it after editing `config-files/bashrc` to install the changes.
 
-Configures gaming defaults, including the `ntsync` kernel module for improved Wine/Proton performance.
+#### `setup-starship.sh`
 
-### `setup-search-domain.sh`
+Installs the [starship](https://starship.rs) prompt and nerd fonts (Hack, JetBrainsMono, FiraCode, Meslo), then sets the font in Ptyxis and GNOME Terminal to Hack Nerd Font. If the terminal font looks wrong afterwards, close all terminal windows and reopen them, or log out and back in.
 
-Sets the IPv4 DNS search domain on a NetworkManager connection so short hostnames resolve on the local network (e.g. with `home.arpa`, `nas` resolves as `nas.home.arpa`). Run interactively: it lists the available connections, then prompts for a connection name (e.g. "Wired connection 1") and a search domain. Replaces any existing search domains on that connection and restarts it; skips both if the domain is already set.
+#### `setup-git.sh`
 
-## `download-software.md`
+Interactive: prompts for your name and email if they aren't already set. Installs git if needed and sets global defaults for `init.defaultBranch`, `core.editor`, `pull.rebase`, `core.excludesfile`, and `fetch.prune`. Existing settings are left unchanged.
 
-Links to software not available via apt (Chrome, VS Code, etc). Displayed at the end of `init-system-setup.sh`.
+### Optional
+
+#### `setup-gaming.sh`
+
+Loads the `ntsync` kernel module for improved Wine/Proton performance, and disables USB auto-suspend to prevent controller disconnects. Both persist across reboots.
+
+#### `setup-search-domain.sh`
+
+Interactive: prompts for a NetworkManager connection and a DNS search domain, so short hostnames resolve on the local network (e.g. with `home.arpa`, `nas` resolves as `nas.home.arpa`). Replaces any existing IPv4 search domains on that connection and restarts it.
+
+## Config Files
+
+| File | Installed to | How |
+| --- | --- | --- |
+| `config-files/bashrc` | `~/.config/bash/bashrc` | Run `setup-bash.sh` |
+| `config-files/starship.toml` | `~/.config/starship.toml` | Copy it manually (optional) |
+
+To install the starship config:
+
+```bash
+cp config-files/starship.toml ~/.config/starship.toml
+```
 
 ## License
 
-See `LICENSE` for details.
+See [`LICENSE`](LICENSE) for details.
