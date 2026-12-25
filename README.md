@@ -22,7 +22,7 @@ Installs nerd fonts (Hack, JetBrainsMono, FiraCode, Meslo), configures the defau
 
 ### `setup-git.sh`
 
-Installs git if not already present, then configures git global defaults (user name, email, `init.defaultBranch`, `core.editor`, `pull.rebase`). Run interactively.
+Installs git if not already present, then configures git global defaults (user name, email, `init.defaultBranch`, `core.editor`, `pull.rebase`, `core.excludesfile`, `fetch.prune`). By default, fetching from any remote prunes its stale remote-tracking branches. Run interactively.
 
 ### `setup-npm.sh`
 

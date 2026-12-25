@@ -31,3 +31,7 @@ fi
 if ! git config --global core.excludesfile >/dev/null; then
     git config --global core.excludesfile "$HOME/.gitignore"
 fi
+
+if ! git config --global fetch.prune >/dev/null; then
+    git config --global fetch.prune true
+fi
