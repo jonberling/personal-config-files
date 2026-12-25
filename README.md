@@ -24,14 +24,6 @@ Installs nerd fonts (Hack, JetBrainsMono, FiraCode, Meslo), configures the defau
 
 Installs git if not already present, then configures git global defaults (user name, email, `init.defaultBranch`, `core.editor`, `pull.rebase`, `core.excludesfile`, `fetch.prune`). By default, fetching from any remote prunes its stale remote-tracking branches. Run interactively.
 
-### `setup-npm.sh`
-
-Installs NVM and the latest stable version of Node.js/npm via NVM.
-
-### `setup-ai-tools.sh`
-
-Installs the Antigravity, Codex, and Claude Code CLIs using their official install scripts. On desktop installs, it also installs the Codex and Claude desktop apps and adds the current user to the `kvm` group (needed for Claude's Cowork; log out and back in afterwards). The desktop apps are skipped on Ubuntu Server. The Antigravity app is not installed since it's only available as a tarball.
-
 ### `setup-gaming.sh`
 
 Configures gaming defaults, including the `ntsync` kernel module for improved Wine/Proton performance.

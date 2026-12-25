@@ -18,10 +18,6 @@ https://docs.docker.com/engine/install/ubuntu/
 
 https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html#with-apt-ubuntu-debian
 
-## Gemini-CLI
-
-https://geminicli.com/
-
 ## Slack
 
 https://slack.com/downloads/instructions/linux?ddl=1&build=deb
@@ -29,3 +25,7 @@ https://slack.com/downloads/instructions/linux?ddl=1&build=deb
 ## OpenLogi
 
 https://openlogi.org/
+
+## Node.js
+
+https://nodejs.org/en/download
